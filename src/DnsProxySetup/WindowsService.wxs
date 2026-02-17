@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+   Copyright 2023 Roger Hünen
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+-->
+
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:Util="http://wixtoolset.org/schemas/v4/wxs/util"
+>
+  <Fragment>
+    <DirectoryRef Id="INSTALLDIR">
+      <Component Id="ServiceFiles" Guid="{F7DF1C2F-DFE3-4DF5-8A4D-9E8D37E388F5}">
+        <!-- Service executable -->
+        <File Id="ServiceExe" Name="DnsProxy.exe" KeyPath="yes"/>
+
+        <!-- Main libraries -->
+        <File Id="Lib_001" Name="DnsProxy.dll" />
+        <File Id="Lib_002" Name="ARSoft.Tools.Net.dll" />
+        <File Id="Lib_003" Name="BouncyCastle.Cryptography.dll" />
+
+        <!-- Microsoft .NET libraries -->
+        <File Id="Lib_101" Name="Microsoft.Extensions.Configuration.dll" />
+        <File Id="Lib_102" Name="Microsoft.Extensions.Configuration.Abstractions.dll" />
+        <File Id="Lib_103" Name="Microsoft.Extensions.Configuration.Binder.dll" />
+        <File Id="Lib_104" Name="Microsoft.Extensions.Configuration.CommandLine.dll" />
+        <File Id="Lib_105" Name="Microsoft.Extensions.Configuration.EnvironmentVariables.dll" />
+        <File Id="Lib_106" Name="Microsoft.Extensions.Configuration.FileExtensions.dll" />
+        <File Id="Lib_107" Name="Microsoft.Extensions.Configuration.Json.dll" />
+        <File Id="Lib_108" Name="Microsoft.Extensions.Configuration.UserSecrets.dll" />
+        <File Id="Lib_109" Name="Microsoft.Extensions.DependencyInjection.dll" />
+        <File Id="Lib_110" Name="Microsoft.Extensions.DependencyInjection.Abstractions.dll" />
+        <File Id="Lib_111" Name="Microsoft.Extensions.Diagnostics.dll" />
+        <File Id="Lib_112" Name="Microsoft.Extensions.Diagnostics.Abstractions.dll" />
+        <File Id="Lib_113" Name="Microsoft.Extensions.FileProviders.Abstractions.dll" />
+        <File Id="Lib_114" Name="Microsoft.Extensions.FileProviders.Physical.dll" />
+        <File Id="Lib_115" Name="Microsoft.Extensions.FileSystemGlobbing.dll" />
+        <File Id="Lib_116" Name="Microsoft.Extensions.Hosting.dll" />
+        <File Id="Lib_117" Name="Microsoft.Extensions.Hosting.Abstractions.dll" />
+        <File Id="Lib_118" Name="Microsoft.Extensions.Hosting.WindowsServices.dll" />
+        <File Id="Lib_119" Name="Microsoft.Extensions.Logging.dll" />
+        <File Id="Lib_120" Name="Microsoft.Extensions.Logging.Abstractions.dll" />
+        <File Id="Lib_121" Name="Microsoft.Extensions.Logging.Configuration.dll" />
+        <File Id="Lib_122" Name="Microsoft.Extensions.Logging.Console.dll" />
+        <File Id="Lib_123" Name="Microsoft.Extensions.Logging.Debug.dll" />
+        <File Id="Lib_124" Name="Microsoft.Extensions.Logging.EventLog.dll" />
+        <File Id="Lib_125" Name="Microsoft.Extensions.Logging.EventSource.dll" />
+        <File Id="Lib_126" Name="Microsoft.Extensions.Options.dll" />
+        <File Id="Lib_127" Name="Microsoft.Extensions.Options.ConfigurationExtensions.dll" />
+        <File Id="Lib_128" Name="Microsoft.Extensions.Primitives.dll" />
+        <File Id="Lib_129" Name="System.CodeDom.dll" />
+        <File Id="Lib_130" Name="System.Diagnostics.DiagnosticSource.dll" />
+        <File Id="Lib_131" Name="System.Diagnostics.EventLog.dll" />
+        <File Id="Lib_132" Name="System.IO.Pipelines.dll" />
+        <File Id="Lib_133" Name="System.Management.dll" />
+        <File Id="Lib_134" Name="System.ServiceProcess.ServiceController.dll" />
+        <File Id="Lib_135" Name="System.Text.Encodings.Web.dll" />
+        <File Id="Lib_137" Name="System.Text.Json.dll" />
+        <File Id="Lib_138" Name="WinRT.Runtime.dll" />
+
+        <!-- Configuration files -->
+        <File Id="Cfg_001" Name="appsettings.json" ReadOnly="yes"/>
+        <File Id="Cfg_002" Name="DnsProxy.deps.json" />
+        <File Id="Cfg_003" Name="DnsProxy.runtimeconfig.json" />
+
+        <!-- Documentation -->
+        <File Id="Doc_001" Name="LICENSE" Source="..\..\LICENSE"/>
+        <File Id="Doc_002" Name="README.md" Source="..\..\README.md"/>
+
+        <!-- Windows service -->
+        <ServiceInstall
+          Id="ServiceInstall"
+          Name="!(bind.Property.ServiceName)"
+          DisplayName="!(bind.Property.ServiceDisplayName)"
+          Description="!(loc.ServiceDescription)"
+          Account="[WIX_ACCOUNT_LOCALSERVICE]"
+          ErrorControl="normal"
+          Interactive="no"
+          Start="auto"
+          Type="ownProcess"
+          Vital="yes"
+        >
+          <ServiceDependency Id="Winmgmt"/>
+          <Util:ServiceConfig
+            FirstFailureActionType="restart"
+            SecondFailureActionType="restart"
+            ThirdFailureActionType="none"
+            ResetPeriodInDays="0"
+            RestartServiceDelayInSeconds="60"
+          />
+        </ServiceInstall>
+        <ServiceControl
+          Id="ServiceControl"
+          Name="!(bind.Property.ServiceName)"
+          Start="install"
+          Stop="both"
+          Remove="uninstall"
+          Wait="yes"
+        />
+      </Component>
+
+      <Directory Id="ServiceFilesRuntimes" Name="runtimes\win\lib\net8.0">
+        <Component Id="ServiceFilesRuntimes" Guid="{DE2EA3D0-B6FF-4442-95E3-F20743B8B911}">
+          <!-- Microsoft .NET libraries -->
+          <File Id="Lib_201" Name="System.Diagnostics.EventLog.dll" />
+          <File Id="Lib_202" Name="System.Diagnostics.EventLog.Messages.dll" />
+          <File Id="Lib_203" Name="System.Management.dll" />
+          <File Id="Lib_204" Name="System.ServiceProcess.ServiceController.dll" />
+        </Component>
+      </Directory>
+    </DirectoryRef>
+
+    <ComponentGroup Id="WindowsService">
+      <ComponentRef Id="ServiceFiles" />
+      <ComponentRef Id="ServiceFilesRuntimes" />
+    </ComponentGroup>
+  </Fragment>
+</Wix>

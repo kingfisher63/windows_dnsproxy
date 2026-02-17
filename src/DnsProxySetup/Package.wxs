@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+   Copyright 2023 Roger Hünen
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+-->
+
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:NetFx="http://wixtoolset.org/schemas/v4/wxs/netfx"
+     xmlns:UI="http://wixtoolset.org/schemas/v4/wxs/ui"
+     xmlns:Util="http://wixtoolset.org/schemas/v4/wxs/util"
+>
+  <Package
+    Name="!(bind.Property.ServiceDisplayName)"
+    ProductCode="*"
+    UpgradeCode="{62D1EA25-4F98-475E-AB8F-7D3D23442425}"
+    Manufacturer="Roger Hünen"
+    Language="!(loc.LanguageID)"
+    Version="!(bind.fileVersion.ServiceExe)"
+    InstallerVersion="500"
+    Scope="perMachine"
+  >
+    <!-- Prerequisite: .NET 8 Core runtime -->
+    <NetFx:DotNetCompatibilityCheck Property="Dotnet8_Check" Platform="x64" RuntimeType="core" RollForward="minor" Version="8.0.0" />
+    <Launch Condition="Installed OR Dotnet8_Check = 0" Message="!(loc.ErrorDotNet8)" />
+      
+    <!-- Installation directory -->
+    <StandardDirectory Id="ProgramFiles6432Folder">
+      <Directory Id="INSTALLDIR" Name="!(bind.Property.ServiceDisplayName)" />
+    </StandardDirectory>
+
+    <!-- Installation user interface -->
+    <UI:WixUI Id="WixUI_InstallDir" InstallDirectory="INSTALLDIR" />
+    <WixVariable Id="WixUILicenseRtf" Value="Apache-LICENSE-2.0.rtf" />
+
+    <!-- Add/Remove Programs icon -->
+    <Icon Id="DnsProxyIcon" SourceFile="network.ico"/>
+
+    <!-- Properties -->
+    <SetProperty Id="ARPINSTALLLOCATION" Value="[INSTALLDIR]" After="CostFinalize" />
+    <Property    Id="ARPNOREPAIR"        Value="1" />
+    <Property    Id="ARPPRODUCTICON"     Value="DnsProxyIcon" />
+    <Property    Id="ServiceName"        Value="DnsProxy" />
+    <Property    Id="ServiceDisplayName" Value="DNS Proxy Service" />
+    <Property    Id="ServiceLogName"     Value="Application" />
+
+    <!-- Features -->
+    <Feature Id="Main">
+      <ComponentGroupRef Id="WindowsService" />
+      <ComponentGroupRef Id="EventSource" />
+      <ComponentGroupRef Id="FirewallRules" />
+    </Feature>
+
+    <!-- Miscellaneous -->
+    <MajorUpgrade AllowDowngrades="no" DowngradeErrorMessage="!(loc.ErrorDowngrade)" IgnoreLanguage="yes" />
+    <MediaTemplate EmbedCab="yes"/>
+    <Util:QueryWindowsWellKnownSIDs />
+
+  </Package>
+</Wix>

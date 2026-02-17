@@ -1,0 +1,4 @@
+This software uses the folllowing runtime libraries:
+* ARSoft.Tools.Net.dll (Copyright (c) Alexander Reinert, https://github.com/alexreinert/ARSoft.Tools.Net/)
+* BouncyCastle.Cryptography.dll (Copyright (c) The Legion of the Bouncy Castle Inc., https://www.bouncycastle.org/csharp/)
+* Microsoft .NET 7 (Copyright (c) Microsoft, https://www.microsoft.com/)

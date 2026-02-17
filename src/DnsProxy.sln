@@ -1,0 +1,30 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.33424.131
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DnsProxy", "DnsProxy\DnsProxy.csproj", "{A812AEE0-F56D-466B-A5DE-EB54D6712E3F}"
+EndProject
+Project("{B7DD6F7E-DEF8-4E67-B5B7-07EF123DB6F0}") = "DnsProxySetup", "DnsProxySetup\DnsProxySetup.wixproj", "{DC8F8D9D-CE65-475F-BEBB-21086FBDDBDA}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A812AEE0-F56D-466B-A5DE-EB54D6712E3F}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{A812AEE0-F56D-466B-A5DE-EB54D6712E3F}.Debug|x64.Build.0 = Debug|Any CPU
+		{A812AEE0-F56D-466B-A5DE-EB54D6712E3F}.Release|x64.ActiveCfg = Release|Any CPU
+		{A812AEE0-F56D-466B-A5DE-EB54D6712E3F}.Release|x64.Build.0 = Release|Any CPU
+		{DC8F8D9D-CE65-475F-BEBB-21086FBDDBDA}.Debug|x64.ActiveCfg = Debug|x64
+		{DC8F8D9D-CE65-475F-BEBB-21086FBDDBDA}.Release|x64.ActiveCfg = Release|x64
+		{DC8F8D9D-CE65-475F-BEBB-21086FBDDBDA}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {87869FF1-659E-4C78-A346-5A4C4F383031}
+	EndGlobalSection
+EndGlobal

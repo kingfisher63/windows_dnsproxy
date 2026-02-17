@@ -1,0 +1,6 @@
+.vs
+*.user
+/src/DnsProxy/obj
+/src/DnsProxy/bin
+/src/DnsProxySetup/obj
+/src/DnsProxySetup/bin

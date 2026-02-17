@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+   Copyright 2023 Roger Hünen
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+-->
+
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:Firewall="http://wixtoolset.org/schemas/v4/wxs/firewall"
+>
+  <Fragment>
+    <DirectoryRef Id="INSTALLDIR">
+      <Component Id="FirewallRules" Guid="{D3549C22-6E67-4CA0-93A1-498A374002D4}">
+        <Firewall:FirewallException
+          Id="ServiceTcpIn"
+          Description="!(loc.FirewallRuleDescription)"
+          Name="!(bind.Property.ServiceDisplayName) (TCP-In)"
+          Program="[#ServiceExe]"
+          Outbound="no"
+          Protocol="tcp"
+          Port="53"
+          Profile="all"
+          Scope="localSubnet"
+        />
+        <Firewall:FirewallException
+          Id="ServiceUdpIn"
+          Description="!(loc.FirewallRuleDescription)"
+          Name="!(bind.Property.ServiceDisplayName) (UDP-In)"
+          Program="[#ServiceExe]"
+          Outbound="no"
+          Protocol="udp"
+          Port="53"
+          Profile="all"
+          Scope="localSubnet"
+        />
+      </Component>
+    </DirectoryRef>
+
+    <ComponentGroup Id="FirewallRules">
+      <ComponentRef Id="FirewallRules" />
+    </ComponentGroup>
+  </Fragment>
+</Wix>
